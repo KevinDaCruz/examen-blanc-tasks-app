@@ -13,7 +13,7 @@ RUN npm run build
 # Image officielle, branche stable (mineur pair), plus correctifs de sécurité Alpine.
 # (L'image nginxinc/nginx-unprivileged avait un retard de version et des CVE critiques
 # signalées par Trivy.) On applique ici les mêmes réglages pour tourner sans root.
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 RUN apk upgrade --no-cache \
   && sed -i -e '/^user /d' -e 's|^pid .*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf \
   && rm -f /etc/nginx/conf.d/default.conf \
